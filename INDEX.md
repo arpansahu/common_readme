@@ -6,56 +6,50 @@ This directory contains comprehensive documentation for the complete restoration
 
 ## 📋 Main Documentation Files
 
-### 1. [SERVER_STATE_DOCUMENTATION.md](SERVER_STATE_DOCUMENTATION.md) (22KB)
-**Complete server state snapshot**
-- All running services with exact versions
-- Full configuration details
-- Installation order and dependencies
-- Network configuration
-- Critical files backup list
-- Post-installation verification steps
+### 1. [ARCHITECTURE.md](AWS%20Deployment/ARCHITECTURE.md) ⭐ NEW
+**Hybrid Deployment Architecture explained**
+- Why system services vs Docker vs K3s
+- Performance comparisons and benchmarks
+- Service classification and deployment patterns
+- Traffic flow and security architecture
+- Resource allocation and best practices
+- Migration guides between deployment types
 
-**Use this for:** Understanding the EXACT current state of the server.
-
----
-
-### 2. [FRESH_INSTALLATION_GUIDE.md](FRESH_INSTALLATION_GUIDE.md) (10KB)
-**Step-by-step fresh installation guide**
-- Phase-by-phase installation (7 phases)
-- Commands for each service
-- Verification steps at each phase
-- Troubleshooting common issues
-- Post-installation tasks
-- Estimated time: 2.5 hours
-
-**Use this for:** Installing everything fresh with no data restoration.
+**Use this for:** Understanding architectural decisions and deployment strategy.
 
 ---
 
-### 3. [QUICK_REFERENCE.md](QUICK_REFERENCE.md) (9KB)
-**Quick command reference**
-- All service URLs and credentials
-- Start/stop commands for each service
-- Database connection strings
-- Monitoring commands
-- Common maintenance tasks
-- Quick troubleshooting
+### 2. [INSTALLATION_ORDER.md](AWS%20Deployment/INSTALLATION_ORDER.md)
+**Recommended installation sequence**
+- Phase-by-phase installation with dependencies
+- System services vs Docker containers clearly marked
+- Time estimates for each service
+- Complete dependency tree
+- Summary by deployment type
 
-**Use this for:** Daily operations and quick lookups.
+**Use this for:** Following the correct installation sequence.
 
 ---
 
-### 4. [creds.txt](creds.txt) (4KB)
-**All credentials and passwords**
-- Server SSH access
-- Service usernames/passwords
-- Docker commands with passwords
-- Connection strings
-- Environment variables
+### 3. [README.md](AWS%20Deployment/README.md)
+**Quick overview and service list**
+- Core services (system services)
+- Management tools (Docker containers)
+- Quick start guides
+- Prerequisites and setup
 
-**Use this for:** Looking up credentials during setup or operations.
+**Use this for:** Getting started and quick reference.
 
-⚠️ **SECURITY:** Keep this file secure, never commit to public repos.
+---
+
+### 4. [Intro.md](AWS%20Deployment/Intro.md)
+**Deployment evolution and options**
+- Deployment history (Heroku → AWS → Home Server)
+- Comparison: AWS vs Hostinger vs Home Server
+- Current hybrid architecture diagram
+- Home server improvements (2026)
+
+**Use this for:** Understanding deployment options and evolution.
 
 ---
 
@@ -63,35 +57,34 @@ This directory contains comprehensive documentation for the complete restoration
 
 Located in `AWS Deployment/` directory:
 
-### Core Infrastructure
-- [Docker Installation](AWS%20Deployment/Docker%20Readme/docker_installation.md)
-- [Nginx Setup](AWS%20Deployment/nginx.md)
-- [Nginx HTTPS with SSL](AWS%20Deployment/nginx_https.md)
-- [Introduction](AWS%20Deployment/Intro.md)
+### Core Infrastructure (System Services)
+- [01-docker/](AWS%20Deployment/01-docker/) - Docker Installation (for management UIs only)
+- [02-nginx/](AWS%20Deployment/02-nginx/) - Nginx Setup with SSL
+- [03-postgres/](AWS%20Deployment/03-postgres/) - PostgreSQL 14.20 (systemd) ⚡
+- [04-redis/](AWS%20Deployment/04-redis/) - Redis 6.0.16 (systemd) ⚡
+- [08-minio/](AWS%20Deployment/08-minio/) - MinIO Object Storage (systemd) ⚡
+- [09-rabbitmq/](AWS%20Deployment/09-rabbitmq/) - RabbitMQ Message Broker (systemd) ⚡
+- [10-kafka/](AWS%20Deployment/10-kafka/) - Kafka 3.9.0 Event Streaming (systemd) ⚡
+- [12-jenkins/](AWS%20Deployment/12-jenkins/) - Jenkins 2.541.1 CI/CD (systemd) ⚡
+- [15-elasticsearch/](AWS%20Deployment/15-elasticsearch/) - ElasticSearch (systemd) ⚡
+- [kubernetes_k3s/](AWS%20Deployment/kubernetes_k3s/) - K3s Kubernetes (systemd) ⚡
 
-### Databases
-- [PostgreSQL](AWS%20Deployment/Postgres.md)
-- [Redis](AWS%20Deployment/Redis.md)
-- [Redis Commander UI](AWS%20Deployment/RedisCommander.md)
+⚡ = System service for maximum performance
 
-### DevOps Tools
-- [Jenkins CI/CD](AWS%20Deployment/Jenkins/Jenkins.md)
-- [Kubernetes with Portainer](AWS%20Deployment/kubernetes_with_portainer/deployment.md)
-- [Portainer](AWS%20Deployment/Portainer.md)
-- [Harbor Private Registry](AWS%20Deployment/harbor/harbor.md)
+### Management Tools (Docker Containers)
+- [05-portainer/](AWS%20Deployment/05-portainer/) - Docker & K3s Management UI 🐳
+- [06-pgadmin/](AWS%20Deployment/06-pgadmin/) - PostgreSQL Admin UI 🐳
+- [07-redis_commander/](AWS%20Deployment/07-redis_commander/) - Redis UI 🐳
+- [11-harbor/](AWS%20Deployment/11-harbor/) - Private Container Registry 🐳
+- [10-kafka/AKHQ.md](AWS%20Deployment/10-kafka/AKHQ.md) - Kafka Management UI 🐳
+- [14-pmm/](AWS%20Deployment/14-pmm/) - PostgreSQL Monitoring 🐳
 
-### Application Services
-- [RabbitMQ](AWS%20Deployment/Rabbitmq.md)
-- [Kafka with KRaft](AWS%20Deployment/kafka/Kafka.md)
-- [AKHQ (Kafka UI)](AWS%20Deployment/kafka/AKHQ.md)
-- [MinIO Object Storage](AWS%20Deployment/Minio.md)
-- [PgAdmin](AWS%20Deployment/Pgadmin.md)
+🐳 = Docker container for easy updates
 
-### Additional Services
-- [SSH Key Setup for Ubuntu Installation](AWS%20Deployment/ssh_key_setup.md) ← **Do this FIRST!**
-- [Guacamole SSH Web UI](AWS%20Deployment/ssh_guacamole.md)
-- [Home Server Setup](AWS%20Deployment/home_server_setup.md)
-- [Router Admin via Nginx](AWS%20Deployment/router_admin_nginx.md)
+### Network & Utilities
+- [airtel/](AWS%20Deployment/airtel/) - Router Admin via Nginx Proxy
+- [ssh-web-terminal/](AWS%20Deployment/ssh-web-terminal/) - Browser-based SSH Access
+- [home_server/](AWS%20Deployment/home_server/) - Home Server Setup Guide
 
 ---
 

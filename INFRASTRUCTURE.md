@@ -283,7 +283,7 @@ mc alias set myminio https://minioapi.arpansahu.space <access-key> <secret-key>
 
 - **GitHub Repository:** https://github.com/arpansahu/common_readme
 - **Live Projects:** https://arpansahu.space/projects
-- **Main Portfolio:** https://arpansahu.me (separate AWS EC2 instance)
+- **Main Portfolio:** https://arpansahu.spacee (separate AWS EC2 instance)
 
 ---
 

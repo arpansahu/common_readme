@@ -35,7 +35,7 @@ docker run -d \
   --name pgadmin \
   --restart unless-stopped \
   -p 127.0.0.1:5050:80 \
-  -e PGADMIN_DEFAULT_EMAIL=admin@arpansahu.me \
+  -e PGADMIN_DEFAULT_EMAIL=admin@arpansahu.spacee \
   -e PGADMIN_DEFAULT_PASSWORD=Gandu302@pgadmin \
   -v pgadmin_data:/var/lib/pgadmin \
   dpage/pgadmin4:latest
@@ -69,7 +69,7 @@ curl https://pgadmin.arpansahu.space
 ### Adding PostgreSQL Server
 
 1. **Login to PgAdmin:** https://pgadmin.arpansahu.space
-   - Email: admin@arpansahu.me
+   - Email: admin@arpansahu.spacee
    - Password: Gandu302@pgadmin
 
 2. **Add Server:**
@@ -288,7 +288,7 @@ psql -h arpansahu.space -p 5432 -U postgres -d arpansahu_one_db
 ### Access Details
 
 - **URL:** https://pgadmin.arpansahu.space
-- **Email:** admin@arpansahu.me
+- **Email:** admin@arpansahu.spacee
 - **Password:** Gandu302@pgadmin
 - **Port:** 5050 (localhost only)
 - **Container:** `pgadmin`

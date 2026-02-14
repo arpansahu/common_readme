@@ -11,7 +11,7 @@ NC='\033[0m'
 
 # Configuration
 DOMAIN="${DOMAIN:-arpansahu.space}"
-EMAIL="${EMAIL:-admin@arpansahu.me}"
+EMAIL="${EMAIL:-admin@arpansahu.spacee}"
 NAMECHEAP_USERNAME="${NAMECHEAP_USERNAME}"
 NAMECHEAP_API_KEY="${NAMECHEAP_API_KEY}"
 NAMECHEAP_SOURCEIP="${NAMECHEAP_SOURCEIP}"

@@ -23,7 +23,7 @@ else
 fi
 
 # Configuration with defaults
-PGADMIN_EMAIL="${PGADMIN_EMAIL:-admin@arpansahu.me}"
+PGADMIN_EMAIL="${PGADMIN_EMAIL:-admin@arpansahu.spacee}"
 PGADMIN_PASSWORD="${PGADMIN_PASSWORD}"
 PGADMIN_PORT="${PGADMIN_PORT:-5050}"
 

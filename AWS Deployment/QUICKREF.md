@@ -61,7 +61,7 @@ sudo nginx -t && sudo systemctl reload nginx
 | SSH Terminal | https://ssh.arpansahu.space | arpansahu / Gandu302@ |
 | Jenkins | https://jenkins.arpansahu.space | arpansahu / Gandu302@jenkins |
 | Portainer | https://portainer.arpansahu.space | arpansahu / Gandu302@portainer |
-| PgAdmin | https://pgadmin.arpansahu.space | admin@arpansahu.me / Gandu302@pgadmin |
+| PgAdmin | https://pgadmin.arpansahu.space | admin@arpansahu.spacee / Gandu302@pgadmin |
 | MinIO | https://minio.arpansahu.space | arpansahu / Gandu302@minio |
 | Harbor | https://harbor.arpansahu.space | admin / Gandu302@harbor |
 | Kafka/AKHQ | https://kafka.arpansahu.space/ui | arpansahu / Gandu302@kafkaui |

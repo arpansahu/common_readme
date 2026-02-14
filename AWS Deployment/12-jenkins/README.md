@@ -91,7 +91,7 @@ sudo systemctl reload nginx
 4. **Create Admin User:**
    - Username: arpansahu
    - Password: Gandu302@jenkins
-   - Email: admin@arpansahu.me
+   - Email: admin@arpansahu.spacee
 5. **Configure Jenkins URL:** https://jenkins.arpansahu.space
 
 ### Verification

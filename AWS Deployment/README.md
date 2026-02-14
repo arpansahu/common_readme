@@ -15,14 +15,32 @@ Complete guide for deploying services on Ubuntu server with Docker and Nginx.
 Before deploying any service:
 
 1. **Ubuntu 22.04 LTS** server
-2. **Docker & Docker Compose** installed
-3. **Nginx** with SSL/TLS configured
-4. **Domain name** configured (*.arpansahu.space)
-5. **Let's Encrypt** wildcard certificate
+2. **Nginx** with SSL/TLS configured (system service)
+3. **Domain name** configured (*.arpansahu.space)
+4. **Let's Encrypt** wildcard certificate
+5. **Docker CE 29.2+** (for management UIs only)
+6. **K3s** for application deployments (optional but recommended)
 
 ## Initial Server Setup
 
-### 1. Docker Installation
+### 1. Architecture Overview
+
+**Current deployment uses a hybrid architecture:**
+
+- **System Services (systemd):** Core infrastructure services for better performance and reliability
+  - PostgreSQL, Redis, RabbitMQ, Kafka, MinIO, Jenkins, ElasticSearch, K3s
+- **Docker Containers:** Management UIs only (easier updates, isolated)
+  - Portainer, PgAdmin, Redis Commander, Harbor, AKHQ, Kibana, PMM
+- **K3s Deployments:** Django applications with orchestration benefits
+
+**Why this approach?**
+- System services: Production-grade performance, direct monitoring via journalctl, native backup tools
+- Docker for UIs: Easy updates, isolated dependencies, can restart without affecting core services
+- K3s for apps: Container orchestration, scaling, rolling updates
+
+### 2. Docker Installation
+
+**Note:** Docker is only needed for management UI containers, not core services.
 
 Fix Docker networking first (critical for Indian ISPs):
 
@@ -58,23 +76,33 @@ Each service has its own directory with:
 - **nginx.conf** - Nginx configuration
 - **Additional configs** - Service-specific files
 
-### 🔧 Core Services
+### 🔧 Core Services (System Services - systemd)
 
-| Service | Purpose | Port | Subdomain |
-|---------|---------|------|-----------|
-| [**RabbitMQ**](./rabbitmq/) | Message broker | 5672, 15672 | rabbitmq.arpansahu.space |
-| [**Redis**](./redis/) | In-memory cache | 6380, 9551 | redis.arpansahu.space:9551 |
-| [**PostgreSQL**](./postgres/) | Database server | 5432 | postgres.arpansahu.space |
-| [**MinIO**](./minio/) | Object storage | 9000, 9002 | minio.arpansahu.space |
+**These services run natively for optimal performance and reliability.**
 
-### 🎛️ Management Tools
+| Service | Purpose | Port | Subdomain | Status |
+|---------|---------|------|-----------|--------|
+| [**PostgreSQL**](./03-postgres/) | Database server | 5432, 9552 | postgres.arpansahu.space | systemd |
+| [**Redis**](./04-redis/) | In-memory cache | 6379, 9551 | redis.arpansahu.space | systemd |
+| [**RabbitMQ**](./09-rabbitmq/) | Message broker | 5672, 15672 | rabbitmq.arpansahu.space | systemd |
+| [**MinIO**](./08-minio/) | Object storage | 9000, 9001 | minio/minioapi.arpansahu.space | systemd |
+| [**Kafka**](./10-kafka/) | Event streaming | 9092 | kafka.arpansahu.space | systemd |
+| [**Jenkins**](./12-jenkins/) | CI/CD automation | 8080 | jenkins.arpansahu.space | systemd |
+| [**ElasticSearch**](./15-elasticsearch/) | Search engine | 9200 | elasticsearch.arpansahu.space | systemd |
 
-| Service | Purpose | Port | Subdomain |
-|---------|---------|------|-----------|
-| [**Portainer**](./portainer/) | Docker management | 9443 | portainer.arpansahu.space |
-| [**PgAdmin**](./pgadmin/) | PostgreSQL admin | 5050 | pgadmin.arpansahu.space |
-| [**Jenkins**](./jenkins/) | CI/CD automation | 8080 | jenkins.arpansahu.space |
-| [**Harbor**](./harbor/) | Container registry | 8888 | harbor.arpansahu.space |
+### 🎛️ Management Tools (Docker Containers)
+
+**These UI tools run in Docker for easy updates and isolation.**
+
+| Service | Purpose | Port | Subdomain | Status |
+|---------|---------|------|-----------|--------|
+| [**Portainer**](./05-portainer/) | Docker management | 9443 | portainer.arpansahu.space | docker |
+| [**PgAdmin**](./06-pgadmin/) | PostgreSQL admin | 5050 | pgadmin.arpansahu.space | docker |
+| [**Redis Commander**](./07-redis_commander/) | Redis UI | 8081 | redis.arpansahu.space | docker |
+| [**Harbor**](./11-harbor/) | Container registry | 8888 | harbor.arpansahu.space | docker |
+| [**AKHQ**](./10-kafka/) | Kafka UI | 8086 | kafka.arpansahu.space | docker |
+| [**Kibana**](./15-elasticsearch/) | ElasticSearch UI | 5601 | kibana.arpansahu.space | docker |
+| [**PMM**](./14-pmm/) | PostgreSQL monitoring | 8443 | pmm.arpansahu.space | docker |
 
 ### 🌐 Web Access
 
